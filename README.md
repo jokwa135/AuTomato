@@ -3,15 +3,17 @@
 # AuTomato
 
 A local desktop workspace for Higgsfield, Flow, Symphony, TikTok Studio,
-CapCut Web and ClipScript. It displays the real websites in native Electron
-views, with separate provider sessions, popup tabs, a shared asset shelf,
-resizable panels and appearance controls.
+CapCut Web, ClipScript, TikTok Shop, and Shopee (with configurable `studios.json`).
+It pairs an Electron Chromium host with a React + TypeScript commercial UI shell
+and a standalone zero-dependency Rust CLI + MCP server (`automato.exe`).
 
-The optional Python CLI lets agents inspect accessibility nodes, navigate,
-click, type, attach files and capture the actual website. It connects over a
-local named pipe on Windows or Unix socket on macOS. No cloud server or
-provider API is required by AuTomato. Provider websites still require internet
-and their own accounts.
+The bundled Rust binary (`automato`) lets agents inspect interactive accessibility
+nodes, query DOM with live refs, capture network JSON bodies, navigate, click,
+type, attach files, run multi-step batches, and capture Set-of-Marks annotated
+screenshots over a persistent local named pipe on Windows or Unix socket on macOS.
+It also includes a native MCP stdio server (`automato mcp`). No cloud server or
+Python installation is required. Provider websites still require internet and
+their own accounts.
 
 ## Install
 
@@ -98,29 +100,29 @@ and run `npm run installer:mac`. This produces the script/payload ZIP; it does
 not cross-compile or validate a running Mac app. The Mac script downloads its
 native runtime on the target Mac.
 
-## Agent CLI
+## Agent CLI & MCP (Rust)
 
-Python 3.10+ is required separately. Install `agent-harness` into a Python
-environment on your chosen drive:
+AuTomato bundles a standalone zero-dependency Rust executable (`resources/bin/automato.exe`
+and `automato.cmd` in the install folder). No Python runtime is needed:
 
 ```text
-python -m pip install --no-build-isolation -e ./agent-harness
-cli-anything-automato --json start
-cli-anything-automato --json switch flow
-cli-anything-automato --json inspect --limit 150
-cli-anything-automato --json storage
-cli-anything-automato --json click REF
-cli-anything-automato --json fill REF "Your text"
+automato start
+automato status
+automato switch flow
+automato inspect --interactive --rects
+automato dom "button"
+automato click --selector "button[type=submit]"
+automato fill REF "Your text"
+automato wait selector "#result" --timeout 15
+automato screenshot /path/to/annotated.png --annotate
+automato notify "Batch complete" "All clips ready"
+automato mcp   # Native MCP JSON-RPC 2.0 server over stdio
 ```
 
-Use a ref from the latest inspection. `upload` attaches files and does not
-submit them. Generation and posting are separate website actions. No arguments
-starts the REPL; `--help` lists commands. Set `AUTOMATO_APP_ROOT` to this checkout
-when running an installed CLI against a separate source folder, or use
-`AUTOMATO_APP_EXECUTABLE` for a specific app binary.
-
-See [CLI documentation](agent-harness/cli_anything/automato/README.md) and
-[the agent skill](skills/cli-anything-automato/SKILL.md).
+Run `automato --help` for the full command list (including `batch`, `net --body`,
+`lease`/`release`, `peek`, `suspend`/`wake`, `pause-agents`/`resume-agents`, and
+`studios-config`/`studio-save`). Set `AUTOMATO_AGENT=<name>` for multi-agent
+background leasing without changing the on-screen studio.
 
 ## Verification
 
@@ -162,4 +164,5 @@ terms; see [third-party notices](THIRD_PARTY_NOTICES.md). License texts are also
 included in the installer payloads.
 
 See [contributions.md](contributions.md) for contributor credits and how to
-contribute. Codex is credited for AI-assisted implementation and verification.
+contribute. Gemini (Antigravity), Codex, Claude, and Hermes are credited for
+AI-assisted architecture, implementation, automation, and verification.

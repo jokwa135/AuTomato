@@ -1,7 +1,7 @@
 (function () {
   const DEFAULT_LAYOUT = { sidebar: true, bottom: true, sidebarWidth: 264, bottomHeight: 125, studiosHeight: 59 };
-  const DEFAULT_APPEARANCE = { mode: 'light', theme: 'orchard', accent: null, background: null, foreground: null, font: 'Segoe UI' };
-  const FONTS = ['Segoe UI', 'Arial', 'Georgia', 'Consolas', 'System UI'];
+  const DEFAULT_APPEARANCE = { mode: 'light', theme: 'orchard', accent: null, background: null, foreground: null, font: 'Inter' };
+  const FONTS = ['Inter', 'GoldmanUI', 'Segoe UI', 'Arial', 'Georgia', 'Consolas', 'System UI'];
   const THEMES = {
     orchard: { name: 'Orchard', light: ['#f6f1e7', '#263b2f', '#e8472d', '#174a33'], dark: ['#202620', '#e8e5d8', '#ff7858', '#a8c8a0'] },
     everforest: { name: 'Everforest', light: ['#f3ead3', '#4c5d4f', '#aa5161', '#496b50'], dark: ['#222628', '#d3c9b3', '#e87678', '#a7c080'] },

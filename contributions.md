@@ -3,7 +3,10 @@
 ## Contributors
 
 - **AuTomato maintainer**: product direction, design feedback and project ownership.
+- **Gemini / Antigravity (Google DeepMind)**: AI-assisted v0.4.0 desktop architecture, React + TypeScript + Framer Motion UI shell, standalone Rust CLI and MCP server, backend CDP/event-driven automation optimizations, and live visual/E2E verification.
 - **Codex (OpenAI)**: AI-assisted implementation, interface development, CLI integration, regression testing, packaging and release preparation under the maintainer's direction.
+- **Claude (Anthropic)**: AI-assisted background studio host engineering, multi-agent lease/suspension architecture, workflow automation design, and cross-studio reliability improvements.
+- **Hermes**: AI-assisted automation testing, workflow orchestration feedback, and cross-agent operational verification.
 - **HKUDS CLI-Anything contributors**: upstream REPL skin used by the optional CLI; see the third-party notices and Apache-2.0 license.
 
 ## Contributing

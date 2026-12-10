@@ -1,0 +1,24 @@
+[package]
+name = "automato-cli"
+version = "0.4.0"
+edition = "2021"
+description = "Fast zero-dependency CLI and MCP server for AuTomato"
+license = "MIT"
+
+[[bin]]
+name = "automato"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

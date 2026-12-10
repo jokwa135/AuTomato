@@ -24,7 +24,7 @@ if (macInstaller) {
     run(process.execPath, [path.join(__dirname, 'prepare-windows-tools.cjs')]);
     const signerCache = path.join(root, '.electron-builder-cache/winCodeSign');
     const editor = fs.readdirSync(signerCache).map(folder => path.join(signerCache, folder, 'rcedit-x64.exe')).find(file => fs.existsSync(file));
-    if (editor) run(editor, [path.join(root, 'dist/installers/build/win-unpacked/AuTomato.exe'), '--set-icon', path.join(__dirname, 'assets/installer-icons/icon.ico'), '--set-version-string', 'ProductName', 'AuTomato', '--set-version-string', 'FileDescription', 'AuTomato creative workspace', '--set-file-version', '0.3.2.0', '--set-product-version', '0.3.2.0']);
+    if (editor) run(editor, [path.join(root, 'dist/installers/build/win-unpacked/AuTomato.exe'), '--set-icon', path.join(__dirname, 'assets/installer-icons/icon.ico'), '--set-version-string', 'ProductName', 'AuTomato', '--set-version-string', 'FileDescription', 'AuTomato creative workspace', '--set-file-version', '0.4.0.0', '--set-product-version', '0.4.0.0']);
     run(path.join(root, '.electron-builder-cache/nsis/nsis-3.0.4.1/Bin/makensis.exe'), ['/V2', path.join(__dirname, 'installer.nsi')]);
     for (const name of ['Install AuTomato Windows.cmd', 'INSTALL.txt']) fs.copyFileSync(path.join(__dirname, name), path.join(root, 'dist/installers', name));
   }

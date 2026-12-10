@@ -11,8 +11,15 @@
 !/package-lock.json
 !/Start AuTomato.cmd
 !/desktop/
+!/ui/
+!/rust-cli/
 !/agent-harness/
 !/skills/
+
+# Build artifacts
+/desktop/ui-dist/
+/rust-cli/target/
+/rust-cli/bin/
 
 # Never version local sessions, credentials, caches or generated artifacts.
 **/node_modules/

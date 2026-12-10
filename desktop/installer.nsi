@@ -3,7 +3,7 @@ Unicode true
 !include "LogicLib.nsh"
 !include "FileFunc.nsh"
 Name "AuTomato"
-OutFile "..\dist\installers\AuTomato-0.3.2-Windows-Setup.exe"
+OutFile "..\dist\installers\AuTomato-0.4.0-Windows-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\AuTomato"
 InstallDirRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "InstallLocation"
 RequestExecutionLevel user
@@ -36,8 +36,11 @@ Section "AuTomato"
   FileOpen $0 "$INSTDIR\Uninstall AuTomato.cmd" w
   FileWrite $0 '@echo off$\r$\nsetlocal$\r$\n"%~dp0Uninstall AuTomato.exe"$\r$\n'
   FileClose $0
+  FileOpen $0 "$INSTDIR\automato.cmd" w
+  FileWrite $0 '@echo off$\r$\n"%~dp0resources\bin\automato.exe" %*$\r$\n'
+  FileClose $0
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "DisplayName" "AuTomato"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "DisplayVersion" "0.3.2"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "DisplayVersion" "0.4.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "DisplayIcon" "$INSTDIR\AuTomato.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AuTomato" "UninstallString" '"$SYSDIR\cmd.exe" /d /c ""$INSTDIR\Uninstall AuTomato.cmd""'
