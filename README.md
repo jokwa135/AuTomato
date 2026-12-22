@@ -2,6 +2,8 @@
 
 # AuTomato
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/jokwa135)
+
 A local desktop workspace for Higgsfield, Flow, Symphony, TikTok Studio,
 CapCut Web, ClipScript, TikTok Shop, and Shopee (with configurable `studios.json`).
 It pairs an Electron Chromium host with a React + TypeScript commercial UI shell
@@ -166,3 +168,7 @@ included in the installer payloads.
 See [contributions.md](contributions.md) for contributor credits and how to
 contribute. Gemini (Antigravity), Codex, Claude, and Hermes are credited for
 AI-assisted architecture, implementation, automation, and verification.
+
+## Support
+
+AuTomato is free and open-source. If it helped you out, you can support development on [Buy Me a Coffee](https://buymeacoffee.com/jokwa135).
