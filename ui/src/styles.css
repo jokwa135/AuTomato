@@ -2561,6 +2561,32 @@ dialog.settings-dialog[open] {
   padding-bottom: 6px;
 }
 
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  width: min(320px, 100%);
+}
+
+.about-link-btn {
+  height: 32px;
+  padding: 0 13px;
+  gap: 7px;
+}
+
+.about-link-btn:hover {
+  border-color: var(--red);
+  color: var(--ink);
+}
+
+.about-link-btn:hover svg {
+  color: var(--red);
+}
+
 .about-hero {
   height: 100%;
   min-height: 320px;

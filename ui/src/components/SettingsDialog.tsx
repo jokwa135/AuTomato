@@ -3,6 +3,7 @@ import {
   ArrowUp,
   Bell,
   Check,
+  Coffee,
   FolderOpen,
   Globe,
   Info,
@@ -11,6 +12,7 @@ import {
   Plus,
   RefreshCw,
   Sliders,
+  Star,
   Trash2,
   X
 } from 'lucide-react';
@@ -775,6 +777,26 @@ export function SettingsDialog({
                             : 'Up to date.'}
                       </p>
                     )}
+                    <div className="about-links">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        className="secondary-btn about-link-btn"
+                        onClick={() => window.automato.openExternal('https://github.com/jokwa135/AuTomato')}
+                      >
+                        <Star size={13} />
+                        <span>Star on GitHub</span>
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        className="secondary-btn about-link-btn"
+                        onClick={() => window.automato.openExternal('https://buymeacoffee.com/jokwa135')}
+                      >
+                        <Coffee size={13} />
+                        <span>Buy Me a Coffee</span>
+                      </motion.button>
+                    </div>
                   </div>
                 )}
               </motion.div>
